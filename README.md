@@ -8,6 +8,16 @@ A family-managed website for little moments, playful discovery, stories, and
 music. It uses the same responsive, multi-page React/Vite structure as the
 source profile site, adapted for Noa and designed to keep childhood private.
 
+## GitHub contribution activity
+
+<div align="center">
+  <a href="https://github.com/NoaOuahbi">
+    <img src="public/assets/github-contribution-stats.svg" width="760" alt="Daily GitHub contribution activity for NoaOuahbi" />
+  </a>
+</div>
+
+The chart is generated from GitHub's contribution calendar and refreshed daily.
+
 ## Pages and project structure
 
 | Page | Purpose |
