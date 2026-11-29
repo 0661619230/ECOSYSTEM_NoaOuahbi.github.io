@@ -61,7 +61,7 @@ function EcoHeader({
         <button className="icon-button toggle-button" type="button" onClick={onToggleLeft} aria-label="Toggle navigation" aria-expanded={leftOpen} title="Toggle navigation (Ctrl+B)">
           {leftOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
         </button>
-        <a className="brand" href="/" aria-label="Noa's Little World home"><span className="brand-mark" aria-hidden="true"><img className="brand-micro-icon" src="/icons/LOGOO-outline-avatar-micro-sky.png" alt="" /></span><span className="brand-label">ECO</span></a>
+        <a className="header-link github-link repositories-link" href={PROJECT_URL} target="_blank" rel="noreferrer" aria-label="View repositories for NoaOuahbi"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">NoaOuahbi</span></a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="/">Home</a>
           <a href="/about.html">Our story</a>
@@ -69,8 +69,8 @@ function EcoHeader({
         </nav>
       </div>
       <div className="header-side header-side-right">
-        <a className="header-link github-link repositories-link" href={PROJECT_URL} target="_blank" rel="noreferrer" aria-label="Open the family-managed Git repository"><Github size={16} /><span className="repository-label">Git repo</span></a>
-        <a className="header-link github-link" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem repository" title="ECO repository"><span className="brand-mark" aria-hidden="true"><img className="brand-micro-icon" src="/icons/LOGOO-outline-avatar-micro-sky.png" alt="" /></span><span className="repo-badge">repo</span></a>
+        <a className="header-link github-link repositories-link" href={PROJECT_URL} target="_blank" rel="noreferrer" aria-label="View repositories for NoaOuahbi"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">NoaOuahbi</span></a>
+        <a className="header-link github-link ecosystem-source-link" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem repository"><ThemeModeIcon className="header-logo-icon" /><span className="ecosystem-label">ECO repo</span></a>
         <a className="icon-button toggle-button" href={PROTECTED_USERS_URL} aria-label="Open the family-only area" title="Family-only area"><UserPlus size={19} /></a>
         <button className="icon-button toggle-button right-toggle" type="button" onClick={onToggleRight} aria-label="Toggle right sidebar" aria-expanded={rightOpen} title="Toggle right sidebar (Ctrl+M)">
           {rightOpen ? <PanelRightClose size={19} /> : <PanelRightOpen size={19} />}
