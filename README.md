@@ -25,10 +25,11 @@ The chart is generated from GitHub's contribution calendar and refreshed daily.
 | `index.html` | Home, discovery cards, language starters, and music player |
 | `about.html` | Family-managed project information |
 | `timeline.html` | A privacy-conscious collection of memory themes |
+| `blog.html` | Family-friendly stories and activity ideas |
 | `protectedUSERS_root_path_secure/` | Optional guardian-only sign-in |
 
 ```text
-src/                         React pages, components, and shared styling
+src/                         React pages, components, blog content, and styling
 api/                         Optional guardian sign-in API and Prisma schemas
 starters/                    Small examples in eight programming languages
 public/                      Static files and generated language metrics
@@ -67,13 +68,13 @@ See [`SECURITY.md`](./SECURITY.md) for reporting and configuration details.
 <!-- language-metrics:start -->
 | Language | Equal starter share | Measured source share | Files | File types | Starter |
 |----------|---------------------|-----------------------|-------|------------|---------|
-| 🦀 Rust | 12.5% | 1.2% | 1 | `.rs` | [Open](./starters/rust/README.md) |
-| 🐹 Go | 12.5% | 1.0% | 2 | `.go` | [Open](./starters/go/README.md) |
-| 🐍 Python | 12.5% | 2.4% | 4 | `.py` | [Open](./starters/python/README.md) |
-| 🔷 TypeScript | 12.5% | 62.4% | 24 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
-| ⚡ JavaScript | 12.5% | 1.1% | 4 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
-| 🗃️ SQL | 12.5% | 0.9% | 5 | `.sql` | [Open](./starters/sql/README.md) |
-| 🎨 CSS | 12.5% | 30.2% | 5 | `.css` | [Open](./starters/css/README.md) |
+| 🦀 Rust | 12.5% | 1.1% | 1 | `.rs` | [Open](./starters/rust/README.md) |
+| 🐹 Go | 12.5% | 0.9% | 2 | `.go` | [Open](./starters/go/README.md) |
+| 🐍 Python | 12.5% | 2.2% | 4 | `.py` | [Open](./starters/python/README.md) |
+| 🔷 TypeScript | 12.5% | 61.0% | 27 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| ⚡ JavaScript | 12.5% | 0.9% | 4 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
+| 🗃️ SQL | 12.5% | 0.8% | 5 | `.sql` | [Open](./starters/sql/README.md) |
+| 🎨 CSS | 12.5% | 32.3% | 6 | `.css` | [Open](./starters/css/README.md) |
 | 🌐 HTML | 12.5% | 0.8% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
 <!-- language-metrics:end -->
 

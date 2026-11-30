@@ -64,6 +64,7 @@ function EcoHeader({
         <a className="header-link github-link repositories-link" href={PROJECT_URL} target="_blank" rel="noreferrer" aria-label="View repositories for NoaOuahbi"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">NoaOuahbi</span></a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="/">Home</a>
+          <a href="/blog.html">Stories</a>
           <a href="/about.html">Our story</a>
           <a href="/timeline.html">Little moments</a>
         </nav>
