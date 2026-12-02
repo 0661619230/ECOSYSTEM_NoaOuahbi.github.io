@@ -1,7 +1,7 @@
 # Noa's Little World
 
 <p align="center">
-  <img src="./public/assets/noa-world-banner.svg" width="100%" alt="Noa's Little World: a family-made world of stars and gentle colors" />
+  <img src="public/assets/readme-banner.png" width="100%" alt="Noa&apos;s Little World: A family-managed website for little moments, playful discovery, stories, and music." />
 </p>
 
 A family-managed website for little moments, playful discovery, stories, and
