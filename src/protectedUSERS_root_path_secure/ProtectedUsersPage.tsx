@@ -56,6 +56,7 @@ export default function ProtectedUsersPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isSigningOut, setIsSigningOut] = useState(false);
   const authNotice = new URLSearchParams(window.location.search).get('auth');
+  const returnTo = `${window.location.origin}${window.location.pathname}`;
 
   useEffect(() => {
     if (!API_BASE_URL) {
@@ -111,7 +112,9 @@ export default function ProtectedUsersPage() {
     }
   }
 
-  const loginUrl = API_BASE_URL ? `${API_BASE_URL}/auth/github` : '';
+  const loginUrl = API_BASE_URL
+    ? `${API_BASE_URL}/auth/github?return_to=${encodeURIComponent(returnTo)}`
+    : '';
 
   return (
     <main className="protected-users-page">
@@ -128,7 +131,7 @@ export default function ProtectedUsersPage() {
 
         {authNotice && pageState !== 'signed-in' && (
           <p className="protected-users-alert" role="alert">
-            {authNotice === 'not_authorized'
+            {authNotice === 'access_denied' || authNotice === 'not_authorized'
               ? 'This GitHub account is not approved for family access.'
               : 'GitHub sign-in did not complete. Please try again.'}
           </p>
