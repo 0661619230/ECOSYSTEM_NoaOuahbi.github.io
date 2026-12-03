@@ -33,6 +33,7 @@ const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
 
 const PROJECT_URL = 'https://github.com/NoaOuahbi/NoaOuahbi.github.io';
 const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
+const FAMILY_SITE_URL = 'https://simoouahbi.github.io/';
 const SOURCE_URL = PROJECT_URL;
 
 function ThemeModeIcon({ className = '' }: { className?: string }) {
@@ -70,6 +71,7 @@ function EcoHeader({
         </nav>
       </div>
       <div className="header-side header-side-right">
+        <a className="header-link github-link" href={FAMILY_SITE_URL} target="_blank" rel="noreferrer" aria-label="Visit the family website"><House size={16} /><span>Family site</span></a>
         <a className="header-link github-link repositories-link" href={PROJECT_URL} target="_blank" rel="noreferrer" aria-label="View repositories for NoaOuahbi"><Github size={16} /><span className="repository-label">Git repo</span></a>
         <a className="header-link github-link ecosystem-source-link" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem repository"><ThemeModeIcon className="header-logo-icon" /><span className="ecosystem-label">ECO repo</span></a>
         <a className="icon-button toggle-button" href={PROTECTED_USERS_URL} aria-label="Open the family-only area" title="Family-only area"><UserPlus size={19} /></a>
