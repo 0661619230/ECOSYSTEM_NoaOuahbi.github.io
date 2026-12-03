@@ -33,7 +33,7 @@ const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
 
 const PROJECT_URL = 'https://github.com/NoaOuahbi/NoaOuahbi.github.io';
 const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
-const FAMILY_SITE_URL = 'https://simoouahbi.github.io/';
+const FAMILY_SITE_URL = 'https://simoouahbiGHALINOA.github.io/';
 const SOURCE_URL = PROJECT_URL;
 
 function ThemeModeIcon({ className = '' }: { className?: string }) {
