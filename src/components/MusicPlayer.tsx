@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Music2, Pause, Play, Plus, Share2, SkipBack, SkipForward, Trash2, Upload, Volume2, VolumeX, X } from 'lucide-react';
+import { Music2, Pause, Play, Plus, Share2, Shuffle, SkipBack, SkipForward, Square, Trash2, Upload, Volume2, VolumeX, X } from 'lucide-react';
 import { PUBLIC_PLAYLIST } from '../music/playlist';
 import { addDeviceTracks, chooseAudioFiles, readDeviceTracks, removeDeviceTrack, type StoredDeviceTrack } from '../music/library';
 import {
@@ -188,6 +188,10 @@ function hasAudibleVideo() {
 }
 
 export default function MusicPlayer() {
+  return <ConfiguredMusicPlayer />;
+}
+
+function ConfiguredMusicPlayer() {
   const audio = useRef<HTMLAudioElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const restoredTime = useRef(0);
@@ -244,6 +248,7 @@ export default function MusicPlayer() {
   const syncOwnerRef = useRef<string | null>(null);
   const playFromSyncRef = useRef<() => void>(() => {});
   const [useNativePlayback, setUseNativePlayback] = useState(false);
+  const [isShuffleEnabled, setIsShuffleEnabled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeLibraryTab, setActiveLibraryTab] = useState<'playlist' | 'add' | 'share'>('playlist');
   const [showMusicTutorial, setShowMusicTutorial] = useState(false);
@@ -482,6 +487,16 @@ export default function MusicPlayer() {
       setMessage(error instanceof Error ? error.message : 'The selected track could not be saved.');
     }
   }, [tracks]);
+
+  const selectNextTrack = useCallback((continuePlaying = false) => {
+    if (!tracks.length) return;
+    let nextIndex = (activeIndex + 1) % tracks.length;
+    if (isShuffleEnabled && tracks.length > 1) {
+      const randomIndex = Math.floor(Math.random() * (tracks.length - 1));
+      nextIndex = randomIndex >= activeIndex ? randomIndex + 1 : randomIndex;
+    }
+    selectTrack(nextIndex, continuePlaying);
+  }, [activeIndex, isShuffleEnabled, selectTrack, tracks.length]);
 
   const play = useCallback(async (enhance = false, fromSync = false) => {
     const element = audio.current;
@@ -972,6 +987,35 @@ export default function MusicPlayer() {
     void play(true);
   };
 
+  const stopPlayback = () => {
+    const element = audio.current;
+    if (syncConnection.current) {
+      sendSyncCommand({ type: 'pause' });
+      if (syncLeaderRef.current) {
+        syncLeaderRef.current = false;
+        syncOwnerRef.current = null;
+        void syncConnection.current.lease('release').catch((error: unknown) => {
+          setMessage(error instanceof Error ? `The sync lock could not be released: ${error.message}` : 'The sync lock could not be released.');
+        });
+      }
+    }
+    if (!element) return;
+    pausedByVideoRef.current = false;
+    playAfterLoad.current = false;
+    element.pause();
+    setIsPlaying(false);
+    setProgress(0);
+    setNeedsResume(false);
+    lastSavedSecond.current = -1;
+    try {
+      if (element.readyState > 0) element.currentTime = 0;
+      if (activeTrack) savePlayer(activeTrack.id, 0, false);
+      setMessage('');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Playback could not be stopped.');
+    }
+  };
+
   const toggleMute = () => {
     const muted = !isMuted;
     setIsMuted(muted);
@@ -1015,7 +1059,7 @@ export default function MusicPlayer() {
         onPause={() => setIsPlaying(false)}
         onEnded={() => {
           setIsPlaying(false);
-          if (tracks.length > 1) selectTrack((activeIndex + 1) % tracks.length, true);
+          if (tracks.length > 1) selectNextTrack(true);
         }}
         onError={() => {
           if (activeTrack) setMessage(`Could not load “${activeTrack.title}”. Check the audio URL or file.`);
@@ -1153,7 +1197,9 @@ export default function MusicPlayer() {
       <div className="player-controls">
         <button type="button" className="player-icon" aria-label="Previous track" title="Previous track" disabled={tracks.length < 2} onClick={() => selectTrack((activeIndex - 1 + tracks.length) % tracks.length, Boolean(audio.current && !audio.current.paused))}><SkipBack size={16} /></button>
         <button type="button" className="play-button" aria-label={isPlaying ? 'Pause music' : needsResume ? 'Resume music' : 'Play music'} title={isPlaying ? 'Pause' : needsResume ? 'Resume' : 'Play'} disabled={!activeTrack} onClick={togglePlayback}>{isPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}</button>
-        <button type="button" className="player-icon" aria-label="Next track" title="Next track" disabled={tracks.length < 2} onClick={() => selectTrack((activeIndex + 1) % tracks.length, Boolean(audio.current && !audio.current.paused))}><SkipForward size={16} /></button>
+        <button type="button" className="player-icon" aria-label="Stop music" title="Stop" disabled={!activeTrack} onClick={stopPlayback}><Square size={14} fill="currentColor" /></button>
+        <button type="button" className="player-icon" aria-label="Next track" title="Next track" disabled={tracks.length < 2} onClick={() => selectNextTrack(Boolean(audio.current && !audio.current.paused))}><SkipForward size={16} /></button>
+        <button type="button" className="player-icon shuffle-toggle" aria-label="Shuffle tracks" title="Shuffle tracks" aria-pressed={isShuffleEnabled} disabled={tracks.length < 2} onClick={() => setIsShuffleEnabled((enabled) => !enabled)}><Shuffle size={16} /></button>
       </div>
       <div className="volume-control">
         <button type="button" className="player-icon" aria-label={isMuted ? 'Unmute all paired players' : 'Mute all paired players'} title={isMuted ? 'Unmute all paired players' : 'Mute all paired players'} onClick={toggleMute}>
