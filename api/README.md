@@ -6,7 +6,7 @@ The API serves the static GitHub Pages frontend and stores data with Prisma. Mon
 
 1. Copy `api/.env.example` to `api/.env` and set `DATABASE_URL` to your MongoDB connection string.
 2. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `GITHUB_CALLBACK_URL` using a GitHub OAuth App. For local development, set the callback URL to `http://localhost:8787/auth/github/callback`.
-3. Set `ALLOWED_GITHUB_LOGINS` to a comma-separated allowlist of guardian-approved adult GitHub logins. The API denies all accounts if this is empty. Never allow a child's account.
+3. Set `ALLOWED_GITHUB_LOGINS=NoaOuahbi,ADAMGHALIOUAHBI,simoouahbi`. The API denies all accounts if this is empty; other GitHub accounts cannot sign in.
 4. Set `FRONTEND_URL=http://localhost:5173` and `ALLOWED_ORIGINS=http://localhost:5173`.
 5. From the repository root, install the API dependencies if needed, then create the MongoDB collections and indexes:
 
@@ -33,7 +33,7 @@ The protected-users HTML/JavaScript is necessarily public because the frontend i
 ## Production setup
 
 - Host the API on a Node.js service; GitHub Pages only hosts the frontend.
-- Configure the API host's `DATABASE_URL`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_CALLBACK_URL`, `ALLOWED_GITHUB_LOGINS`, `FRONTEND_URL`, and `ALLOWED_ORIGINS` environment variables. Do not put database credentials or the GitHub client secret in frontend variables or source control.
+- Configure the API host's `DATABASE_URL`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_CALLBACK_URL`, `ALLOWED_GITHUB_LOGINS=NoaOuahbi,ADAMGHALIOUAHBI,simoouahbi`, `FRONTEND_URL`, and `ALLOWED_ORIGINS` environment variables. Do not put database credentials or the GitHub client secret in frontend variables or source control.
 - Set the frontend build variable `VITE_API_BASE_URL` to the API's HTTPS origin.
 - Set the GitHub OAuth App callback URL to the API callback endpoint, for example `https://api.example.com/auth/github/callback`.
 - For PostgreSQL, set `DATABASE_URL` to a PostgreSQL connection string and run `npm --prefix api run db:migrate:postgres`. MongoDB uses `npm --prefix api run db:push:mongodb`.

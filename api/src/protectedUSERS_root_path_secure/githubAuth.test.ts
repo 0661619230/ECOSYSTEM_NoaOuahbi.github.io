@@ -18,9 +18,11 @@ test('session tokens are stored as deterministic SHA-256 hashes, not raw values'
   assert.notEqual(hash, token);
 });
 
-test('only explicitly approved GitHub logins can access the family area', () => {
-  assert.equal(isAllowedGitHubLogin('Guardian', 'guardian, second-adult'), true);
-  assert.equal(isAllowedGitHubLogin('SECOND-ADULT', 'guardian, second-adult'), true);
-  assert.equal(isAllowedGitHubLogin('visitor', 'guardian, second-adult'), false);
-  assert.equal(isAllowedGitHubLogin('guardian', ''), false);
+test('only Noa, Adam, and Simo can access the family area', () => {
+  const allowedLogins = 'NoaOuahbi,ADAMGHALIOUAHBI,simoouahbi';
+  assert.equal(isAllowedGitHubLogin('NoaOuahbi', allowedLogins), true);
+  assert.equal(isAllowedGitHubLogin('adamghaliouahbi', allowedLogins), true);
+  assert.equal(isAllowedGitHubLogin('SIMOOUAHBI', allowedLogins), true);
+  assert.equal(isAllowedGitHubLogin('visitor', allowedLogins), false);
+  assert.equal(isAllowedGitHubLogin('NoaOuahbi', ''), false);
 });
