@@ -1,3 +1,4 @@
+import SocialFollowWidget from './components/SocialFollowWidget';
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { NOA_STORAGE_KEYS, readNoaCookie, setNoaCookie, writeSessionPreference } from './clientStorage';
 import {
@@ -186,6 +187,7 @@ function HomePage() {
           </div>
           <p className="hero-subtitle">A gentle family space celebrating everyday moments, playful discoveries, stories, music, and the people who make Noa feel loved.</p>
           <div className="hero-actions">
+            <SocialFollowWidget />
             <a className="primary-button logo-button" href="/about.html"><ThemeModeIcon /> About this little world <ArrowUpRight size={16} /></a>
             <div className="follow-action">
               <ProjectSourceButton />
