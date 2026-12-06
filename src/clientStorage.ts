@@ -7,3 +7,4 @@ export const readSessionPreference = preferences.readSessionPreference;
 export const writeSessionPreference = preferences.writeSessionPreference;
 export const setNoaCookie = preferences.setCookie;
 export const readNoaCookie = preferences.readCookie;
+export const readNoaIntegerCookie = preferences.readIntegerCookie;
