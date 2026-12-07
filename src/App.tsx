@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import SocialFollowWidget from './components/SocialFollowWidget';
 import { NOA_STORAGE_KEYS, readNoaCookie, setNoaCookie, writeSessionPreference } from './clientStorage';
 import {
   ArrowUpRight,
@@ -194,6 +195,7 @@ function HomePage() {
             <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/music.html"><AudioLines size={16} /> Music <ArrowUpRight size={15} /></a>
           </div>
+          <SocialFollowWidget />
           <p className="hero-caption">Family-managed · child privacy first · shared with care</p>
         </div>
       </section>
